@@ -336,10 +336,24 @@ export const feeData = {
     amount: 3000,
     dueDate: "10th August 2026",
     status: "Active Billing",
+    estimatedFoodCost: 2700,
+    differenceAmount: 300,
+    utilizationPercentage: 90,
+    totalFoodExpenditure: 1350000,
+    totalStudents: 500,
+    ingredientsPreview: [
+      { ingredient: "Rice (Sona Masoori & Basmati)", quantity: "3,500 kg", marketPrice: "₹52 / kg", totalCost: 182000 },
+      { ingredient: "Wheat Flour / Atta", quantity: "2,200 kg", marketPrice: "₹40 / kg", totalCost: 88000 },
+      { ingredient: "Pulses & Dal (Toor, Moong, Chana)", quantity: "1,800 kg", marketPrice: "₹125 / kg", totalCost: 225000 },
+      { ingredient: "Fresh Vegetables & Greens", quantity: "4,500 kg", marketPrice: "₹38 / kg", totalCost: 171000 },
+      { ingredient: "Cooking Oil & Ghee", quantity: "1,200 L", marketPrice: "₹145 / L", totalCost: 174000 },
+      { ingredient: "Dairy & Milk Products", quantity: "6,000 L", marketPrice: "₹50 / L", totalCost: 300000 },
+      { ingredient: "Spices, Condiments & Others", quantity: "Bulk Lot", marketPrice: "Wholesale", totalCost: 210000 }
+    ],
     breakdown: [
-      { item: "Daily Meal Charges (30 Days @ ₹80/day)", cost: 2400 },
-      { item: "Fuel & LPG Surcharge", cost: 350 },
-      { item: "Maintenance & Equipment", cost: 250 }
+      { item: "Raw Ingredient Procurement (90% Mess Fee)", cost: 2700 },
+      { item: "Fuel & LPG Surcharge", cost: 180 },
+      { item: "Maintenance & Equipment", cost: 120 }
     ]
   },
   previousMonths: [

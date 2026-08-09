@@ -70,7 +70,70 @@ const FeePage = () => {
               </div>
               <p className="fee-due-date">Payment Due Date: {currentMonth.dueDate}</p>
 
-              <h4 className="breakdown-title">Itemized Fee Breakdown</h4>
+              {/* Monthly Fee Summary Panel */}
+              <div className="fee-summary-panel">
+                <div className="summary-metric-item">
+                  <span className="metric-label-sm">Monthly Mess Fee</span>
+                  <span className="metric-val-sm" style={{ color: 'var(--primary)' }}>
+                    {formatCurrency(currentMonth.amount)}
+                  </span>
+                </div>
+                <div className="summary-metric-item">
+                  <span className="metric-label-sm">Estimated Food Cost</span>
+                  <span className="metric-val-sm" style={{ color: 'var(--accent-emerald)' }}>
+                    {formatCurrency(currentMonth.estimatedFoodCost)}
+                  </span>
+                </div>
+                <div className="summary-metric-item">
+                  <span className="metric-label-sm">Difference Amount</span>
+                  <span className="metric-val-sm" style={{ color: 'var(--accent-blue)' }}>
+                    {formatCurrency(currentMonth.differenceAmount)}
+                  </span>
+                </div>
+              </div>
+
+              {/* Fee Utilization Indicator */}
+              <div className="fee-utilization-box">
+                <div className="utilization-header">
+                  <span className="utilization-title">Food Cost Usage</span>
+                  <span className="utilization-percent">{currentMonth.utilizationPercentage}% Utilized</span>
+                </div>
+                <div className="utilization-bar-bg">
+                  <div 
+                    className="utilization-bar-fill" 
+                    style={{ width: `${currentMonth.utilizationPercentage}%` }}
+                  ></div>
+                </div>
+                <p className="utilization-subtext">
+                  <strong>{currentMonth.utilizationPercentage}% of Monthly Fee Utilized</strong> for direct raw food expenditure
+                </p>
+              </div>
+
+              {/* Food Cost Calculation Highlight Box */}
+              <div className="food-calc-box">
+                <h5 className="calc-box-title">🧮 Food Cost Calculation</h5>
+                <div className="calc-metrics-row">
+                  <div className="calc-stat-group">
+                    <span className="calc-meta-label">Total Food Expenditure</span>
+                    <div className="calc-meta-val">{formatCurrency(currentMonth.totalFoodExpenditure)}</div>
+                  </div>
+                  <div className="calc-operator">÷</div>
+                  <div className="calc-stat-group">
+                    <span className="calc-meta-label">Total Students</span>
+                    <div className="calc-meta-val">{currentMonth.totalStudents}</div>
+                  </div>
+                  <div className="calc-operator">=</div>
+                  <div className="calc-stat-group">
+                    <span className="calc-meta-label">Cost Per Student</span>
+                    <div className="calc-meta-val highlight-val">{formatCurrency(currentMonth.estimatedFoodCost)}</div>
+                  </div>
+                </div>
+                <div className="calc-formula-badge">
+                  {formatCurrency(currentMonth.totalFoodExpenditure)} ÷ {currentMonth.totalStudents} = <strong>{formatCurrency(currentMonth.estimatedFoodCost)}</strong>
+                </div>
+              </div>
+
+              <h4 className="breakdown-title" style={{ marginTop: '1.5rem' }}>Itemized Fee Breakdown</h4>
               <div className="breakdown-list">
                 {currentMonth.breakdown.map((item, idx) => (
                   <div className="breakdown-item" key={idx}>
@@ -78,6 +141,41 @@ const FeePage = () => {
                     <span className="breakdown-cost">{formatCurrency(item.cost)}</span>
                   </div>
                 ))}
+              </div>
+
+              {/* Ingredient Cost Preview Compact Table */}
+              <div className="ingredient-preview-section">
+                <h4 className="breakdown-title" style={{ marginTop: '1.5rem' }}>Ingredient Cost Preview</h4>
+                <div className="ingredient-table-wrapper">
+                  <table className="ingredient-compact-table">
+                    <thead>
+                      <tr>
+                        <th>Ingredient</th>
+                        <th>Quantity</th>
+                        <th>Market Price</th>
+                        <th>Total Cost</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {currentMonth.ingredientsPreview.map((item, idx) => (
+                        <tr key={idx}>
+                          <td className="ing-name">{item.ingredient}</td>
+                          <td className="ing-qty">{item.quantity}</td>
+                          <td className="ing-price">{item.marketPrice}</td>
+                          <td className="ing-total">{formatCurrency(item.totalCost)}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+
+              {/* Transparency Information Note */}
+              <div className="fee-transparency-note">
+                <span className="note-icon">ℹ️</span>
+                <span>
+                  Food cost is estimated using ingredient prices, quantities used, and the total number of students served. This helps students understand how their mess fee is utilized.
+                </span>
               </div>
             </div>
 

@@ -195,6 +195,235 @@
   font-weight: 600;
 }
 
+/* Monthly Fee Summary Panel */
+.fee-summary-panel {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.75rem;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 1rem;
+  margin: 1.25rem 0;
+  text-align: center;
+}
+
+.summary-metric-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.metric-label-sm {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-bottom: 0.25rem;
+}
+
+.metric-val-sm {
+  font-size: 1.25rem;
+  font-family: var(--font-heading);
+  font-weight: 700;
+}
+
+/* Fee Utilization Bar */
+.fee-utilization-box {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 1rem 1.25rem;
+  margin-bottom: 1.25rem;
+}
+
+.utilization-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.5rem;
+}
+
+.utilization-title {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-main);
+}
+
+.utilization-percent {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--accent-emerald);
+}
+
+.utilization-bar-bg {
+  width: 100%;
+  height: 10px;
+  background-color: var(--bg-surface-elevated);
+  border-radius: var(--radius-full);
+  overflow: hidden;
+  margin-bottom: 0.5rem;
+}
+
+.utilization-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--accent-emerald), #34d399);
+  border-radius: var(--radius-full);
+  transition: width 0.6s ease;
+}
+
+.utilization-subtext {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+/* Food Cost Calculation Box */
+.food-calc-box {
+  background: linear-gradient(135deg, rgba(59, 130, 246, 0.08), rgba(16, 185, 129, 0.08));
+  border: 1px solid rgba(59, 130, 246, 0.3);
+  border-radius: var(--radius-md);
+  padding: 1.25rem;
+  margin-bottom: 1.25rem;
+}
+
+.calc-box-title {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--text-main);
+  margin-bottom: 0.85rem;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.calc-metrics-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  padding: 0.85rem 1rem;
+  margin-bottom: 0.75rem;
+}
+
+.calc-stat-group {
+  display: flex;
+  flex-direction: column;
+  text-align: center;
+}
+
+.calc-meta-label {
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+}
+
+.calc-meta-val {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--text-main);
+  font-family: var(--font-heading);
+}
+
+.calc-meta-val.highlight-val {
+  color: var(--accent-emerald);
+}
+
+.calc-operator {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--primary);
+}
+
+.calc-formula-badge {
+  text-align: center;
+  font-size: 0.825rem;
+  color: var(--text-muted);
+  background-color: var(--bg-surface);
+  padding: 0.4rem 0.75rem;
+  border-radius: var(--radius-sm);
+  border: 1px dashed var(--primary-border);
+}
+
+/* Ingredient Preview Table */
+.ingredient-preview-section {
+  margin-top: 1rem;
+}
+
+.ingredient-table-wrapper {
+  overflow-x: auto;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  background-color: var(--bg-surface);
+}
+
+.ingredient-compact-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.85rem;
+  text-align: left;
+}
+
+.ingredient-compact-table th {
+  padding: 0.6rem 0.85rem;
+  background-color: var(--bg-surface-elevated);
+  color: var(--text-muted);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.ingredient-compact-table td {
+  padding: 0.6rem 0.85rem;
+  border-bottom: 1px solid var(--border-light);
+  color: var(--text-main);
+}
+
+.ingredient-compact-table tr:last-child td {
+  border-bottom: none;
+}
+
+.ing-name {
+  font-weight: 600;
+}
+
+.ing-qty {
+  color: var(--text-muted);
+}
+
+.ing-price {
+  color: var(--text-dim);
+}
+
+.ing-total {
+  font-weight: 600;
+  color: var(--accent-emerald);
+}
+
+/* Fee Transparency Note */
+.fee-transparency-note {
+  margin-top: 1.5rem;
+  background-color: rgba(59, 130, 246, 0.1);
+  border: 1px solid rgba(59, 130, 246, 0.25);
+  border-radius: var(--radius-md);
+  padding: 0.85rem 1rem;
+  display: flex;
+  gap: 0.6rem;
+  align-items: flex-start;
+  font-size: 0.825rem;
+  color: var(--text-muted);
+  line-height: 1.5;
+}
+
+.fee-transparency-note .note-icon {
+  font-size: 1rem;
+  flex-shrink: 0;
+}
+
 @media (max-width: 900px) {
   .fees-grid {
     grid-template-columns: 1fr;
@@ -202,7 +431,15 @@
 }
 
 @media (max-width: 600px) {
-  .compensation-row {
+  .compensation-row, .fee-summary-panel {
     grid-template-columns: 1fr;
   }
+  .calc-metrics-row {
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+  .calc-operator {
+    display: none;
+  }
 }
+
