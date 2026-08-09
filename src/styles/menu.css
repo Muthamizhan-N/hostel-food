@@ -180,8 +180,17 @@
   .price-summary-banner {
     flex-direction: column;
     align-items: flex-start;
+    padding: 1rem;
   }
   .menu-grid {
     grid-template-columns: 1fr;
   }
+  .menu-card {
+    padding: 1.15rem 1rem;
+  }
+  .day-btn {
+    padding: 0.5rem 1rem;
+    font-size: 0.85rem;
+  }
 }
+

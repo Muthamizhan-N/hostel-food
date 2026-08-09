@@ -193,28 +193,30 @@ const FeePage = () => {
           {/* Right Column: Previous Month Fees Table */}
           <div className="history-card">
             <h3 className="history-title">Previous Month Mess Billing History</h3>
-            <table className="fee-table">
-              <thead>
-                <tr>
-                  <th>Month</th>
-                  <th>Amount</th>
-                  <th>Status</th>
-                  <th>Receipt Ref</th>
-                </tr>
-              </thead>
-              <tbody>
-                {previousMonths.map((item, idx) => (
-                  <tr key={idx}>
-                    <td style={{ fontWeight: 600 }}>{item.month}</td>
-                    <td>{formatCurrency(item.amount)}</td>
-                    <td>
-                      <Badge type={item.status}>{item.status}</Badge>
-                    </td>
-                    <td style={{ color: 'var(--text-dim)', fontSize: '0.85rem' }}>{item.receiptsRef}</td>
+            <div className="table-responsive">
+              <table className="fee-table">
+                <thead>
+                  <tr>
+                    <th>Month</th>
+                    <th>Amount</th>
+                    <th>Status</th>
+                    <th>Receipt Ref</th>
                   </tr>
-                ))}
-              </tbody>
-            </table>
+                </thead>
+                <tbody>
+                  {previousMonths.map((item, idx) => (
+                    <tr key={idx}>
+                      <td style={{ fontWeight: 600 }}>{item.month}</td>
+                      <td>{formatCurrency(item.amount)}</td>
+                      <td>
+                        <Badge type={item.status}>{item.status}</Badge>
+                      </td>
+                      <td style={{ color: 'var(--text-dim)', fontSize: '0.85rem' }}>{item.receiptsRef}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
           </div>
         </div>
       </div>

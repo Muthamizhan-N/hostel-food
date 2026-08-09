@@ -315,5 +315,19 @@
 @media (max-width: 900px) {
   .complaint-layout {
     grid-template-columns: 1fr;
+    gap: 1.5rem;
   }
 }
+
+@media (max-width: 600px) {
+  .form-card,
+  .complaint-card {
+    padding: 1.15rem 1rem;
+  }
+  .list-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+  }
+}
+

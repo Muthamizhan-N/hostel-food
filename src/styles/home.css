@@ -188,8 +188,17 @@
 }
 
 @media (max-width: 768px) {
-  .hero-title { font-size: 2rem; }
-  .hero-description { font-size: 1rem; }
+  .hero-section { padding: 2.25rem 0 1.75rem; }
+  .hero-title { font-size: clamp(1.6rem, 5vw, 2.25rem); }
+  .hero-description { font-size: 0.95rem; }
   .workflow-grid { grid-template-columns: 1fr; }
   .quick-grid { grid-template-columns: 1fr; }
+  .workflow-section { padding: 2.5rem 0 1.5rem; }
+  .quick-access-section { padding: 1.5rem 0 2.5rem; }
 }
+
+@media (max-width: 480px) {
+  .quick-card { padding: 1.25rem 1rem; }
+  .workflow-card { padding: 1.25rem 1rem; }
+}
+
